@@ -40,7 +40,7 @@ const BUILD={
   const sun=add(sc,new THREE.SphereGeometry(5,20,14),new THREE.MeshBasicMaterial({color:0xffd27a,fog:false}),0,8,-85)}};
 // ---------- real drive: steer the van along the road ----------
 const DRV={on:false,u:0,v:0,lat:0,hd:null,stop:null};
-const dhud=document.createElement('div');dhud.className='card';dhud.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:55;padding:8px 18px;display:none;font-size:16px;text-align:center';document.body.appendChild(dhud);
+const dhud=document.createElement('div');dhud.className='card';dhud.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:55;padding:8px 18px;display:none;font-size:18px;text-align:center';document.body.appendChild(dhud);
 function driveStart(){if(!TRIP||!TRIP.curve)return;DRV.on=true;DRV.u=0;DRV.v=0;DRV.lat=0;DRV.seen={};window.ROOM.closePanel();$('roomUI').style.display='none';dhud.style.display='block';AMB(false);window.FOCUS&&FOCUS.sound&&FOCUS.sound('brown');LC.toast('You\'re driving! ↑ to go, ← → to steer.')}
 function driveEnd(){DRV.on=false;$('roomUI').style.display='';dhud.style.display='none';window.FOCUS&&FOCUS.sound&&FOCUS.sound('none');const R0=window.ROOMS_DEF.trip;window.ROOM.base=new THREE.Vector3(...R0.cam);window.ROOM.look=new THREE.Vector3(...R0.look)}
 const of=window.ROOM.frame.bind(window.ROOM);
@@ -77,7 +77,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&relaxing){relax(false);e.sto
 let ride=null;
 function unlocked(){const d=LC.D,a=d.atlas||{};return(d.goals||[]).some(g=>g.done)||(a.hikes||[]).some(h=>h.s)||Object.keys(a.f14||{}).length>0||Object.keys(a.hp||{}).length>0}
 function endRide(msg){if(!ride)return;const r=ride;ride=null;window.CINE=null;if(r.cleanup)r.cleanup();hideHud(false);if(window.UI)UI.paused=false;$('rideTip').style.display='none';window.FOCUS&&FOCUS.sound&&FOCUS.sound('none');LC.toast(msg||'Welcome back to Wildbloom Hollow!')}
-const tip=document.createElement('div');tip.id='rideTip';tip.className='card';tip.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);padding:8px 18px;z-index:50;display:none;font-size:17px';document.body.appendChild(tip);
+const tip=document.createElement('div');tip.id='rideTip';tip.className='card';tip.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);padding:8px 18px;z-index:50;display:none;font-size:18px';document.body.appendChild(tip);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ride){endRide(ride.kind==='sky'?'You landed safely by the Lantern Tree.':'The balloon floats gently back to the field.');if(ride===null&&window.GAME&&GAME.travel&&e)0}},true);
 function balloon(){const B=window.BAL;if(!B)return;const base=B.parent.position.clone();const t0=performance.now()/1000,DUR=55;hideHud(true);if(window.UI)UI.paused=true;tip.textContent='🎈 Floating over Wildbloom Hollow · Esc to land';tip.style.display='block';window.FOCUS&&FOCUS.sound&&FOCUS.sound('forest');
  ride={kind:'balloon',cleanup(){B.position.set(0,14,0)}};

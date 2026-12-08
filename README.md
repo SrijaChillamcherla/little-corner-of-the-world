@@ -1,6 +1,8 @@
 # 🏮 My Little Corner of the World
 
-A cozy little 3D world for staying focused and acting on goals, made by Tina.
+A cozy little 3D world for staying focused and acting on goals.
+
+**Created by Srija Chillamcherla.**
 
 Walk around **Wildbloom Hollow** as the lantern keeper, with Cooper the fox. Finished tasks grow wildflowers, finished top 3s send lanterns into the sky, habits feed a stream that runs to the sea, and each big goal becomes a real mountain to climb. **Work mode** switches to Lighthouse Cove, a calm harbour where each project is a boat.
 
