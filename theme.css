@@ -8,14 +8,14 @@
  --wash:radial-gradient(ellipse 60% 40% at 8% 4%,rgba(159,138,214,.22),transparent 70%),radial-gradient(ellipse 50% 35% at 96% 100%,rgba(233,185,73,.2),transparent 70%),radial-gradient(ellipse 40% 30% at 100% 0%,rgba(201,189,240,.25),transparent 70%);
  --edge:255px 18px 225px 18px/18px 225px 18px 255px}
 html,body,button,input,select,textarea{font-family:"WB Hand","Patrick Hand","Comic Neue","Segoe Print",cursive}
-body{letter-spacing:.2px;font-size:17px}button,select,input,textarea{font-size:max(15px,1em)}
+body{letter-spacing:.2px;font-size:19px}button,select,input,textarea{font-size:max(15px,1em)}
 /* paper cards */
 .card,#sat,#today,#roomPanel,#roomTitle,.lab,#panel,#maptitle{background:var(--paper),var(--wash),var(--cream)!important;border:1.6px solid rgba(59,51,84,.55)!important;border-radius:var(--edge)!important;box-shadow:2px 3px 0 rgba(59,51,84,.18),0 10px 26px rgba(40,30,70,.28)!important}
 #sat,#today,#roomPanel{border-radius:14px 22px 16px 24px/22px 14px 24px 16px!important}
 /* headings in whimsical script */
 h1,h2,h3,h4,#hud .t1,.lab b,#maptitle h1,#sat header h2,#roomTitle h1,#roomPanel header h2,#today h1,.sec h3,.card2 h4,#pName{font-family:"WB Script","Dancing Script",cursive!important;font-weight:700!important;color:var(--deep)!important;letter-spacing:.3px}
 #maptitle h1{font-size:40px!important}#today h1{font-size:38px}#sat header h2{font-size:30px}
-.lab b{font-size:20px!important;line-height:1.05}.lab i{font-style:normal;font-size:17px!important;color:#5d5277}
+.lab b{font-size:20px!important;line-height:1.05}.lab i{font-style:normal;font-size:19px!important;color:#5d5277}
 .sec h3{font-size:22px!important;border-bottom:none!important;background:linear-gradient(transparent 62%,rgba(233,185,73,.35) 62%,rgba(233,185,73,.35) 90%,transparent 90%);display:inline-block;padding:0 4px}
 .lab:after{border-top-color:rgba(59,51,84,.55)!important}
 /* buttons: watercolour washes, inky outline */
@@ -50,4 +50,4 @@ button.gold{background:var(--paper),radial-gradient(ellipse at 30% 25%,#fff0c4,#
 #lens.on{display:block}
 #world canvas.painted{filter:saturate(.85) contrast(.95) brightness(1.04)!important}
 @media (pointer:coarse){#lens{display:none!important}#mappaper{-webkit-mask-image:none;mask-image:none}}
-body:has(#sat.on) #calmBtn,body:has(#sat.on) #soundBtn,body:has(#sat.on) #workBtn,body:has(#sat.on) #radioBtn,body:has(#sat.on) #gladeW{display:none!important}
+body.satOpen #calmBtn,body.satOpen #soundBtn,body.satOpen #workBtn,body.satOpen #radioBtn,body.satOpen #gladeW,body.satOpen #radio{display:none!important}

@@ -10,7 +10,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2b2440;font-family:ui
 #world canvas{filter:saturate(1.12)}
 #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(230,222,250,0) 50%,rgba(60,30,70,.35) 100%)}
 .card{background:rgba(255,248,239,.9);border-radius:22px;box-shadow:0 6px 0 rgba(91,74,139,.25),0 10px 28px rgba(60,30,70,.25);border:3px solid #fff}
-button{font-family:inherit;cursor:pointer;border:0;border-radius:18px;background:var(--cream);color:var(--deep);font-weight:800;padding:10px 16px;font-size:17px;box-shadow:0 4px 0 rgba(91,74,139,.35),0 6px 16px rgba(60,30,70,.2);transition:transform .1s}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:18px;background:var(--cream);color:var(--deep);font-weight:800;padding:10px 16px;font-size:19px;box-shadow:0 4px 0 rgba(91,74,139,.35),0 6px 16px rgba(60,30,70,.2);transition:transform .1s}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(91,74,139,.35)}
 button.main{background:linear-gradient(#c3b3ee,#9f8ad6);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.15)}
 button.gold{background:linear-gradient(#ffe6a6,#ffc86b);color:#7a4a20}
@@ -18,8 +18,8 @@ button:disabled{opacity:.45;cursor:default}
 /* HUD */
 #hud{position:fixed;left:14px;top:14px;display:flex;gap:12px;align-items:center;padding:8px 16px 8px 8px}
 #face{width:54px;height:54px;border-radius:50%;background:linear-gradient(#ffe0c4,#ffd0a8);border:3px solid var(--pink);display:grid;place-items:center;overflow:hidden}
-#hud .t1{font-weight:900;font-size:18px;color:var(--deep)}#hud .t2{font-size:17px;opacity:.85}
-#hearts{position:fixed;right:14px;top:14px;padding:10px 14px;font-weight:800;font-size:16px}
+#hud .t1{font-weight:900;font-size:18px;color:var(--deep)}#hud .t2{font-size:19px;opacity:.85}
+#hearts{position:fixed;right:14px;top:14px;padding:10px 14px;font-weight:800;font-size:19px}
 #compass{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 18px;display:none;align-items:center;gap:10px;font-weight:800}
 #arrow{width:30px;height:30px;transition:transform .1s}
 #prompt{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);max-width:min(560px,86vw);text-align:center;font-size:18px;font-weight:700;padding:12px 20px;opacity:0;transition:all .35s;pointer-events:none}
@@ -27,9 +27,9 @@ button:disabled{opacity:.45;cursor:default}
 #toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);padding:10px 20px;font-weight:800;opacity:0;transition:opacity .4s;pointer-events:none}
 #toast.on{opacity:1}
 #actions{position:fixed;right:16px;bottom:16px;display:flex;gap:10px;align-items:flex-end}
-#actions button{width:66px;height:66px;border-radius:50%;padding:0;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#actions button{width:66px;height:66px;border-radius:50%;padding:0;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #actions button b{font-size:22px;line-height:1}
-#help{position:fixed;left:14px;bottom:14px;padding:10px 14px;font-size:17px;font-weight:700;line-height:1.5}
+#help{position:fixed;left:14px;bottom:14px;padding:10px 14px;font-size:19px;font-weight:700;line-height:1.5}
 #pad{position:fixed;left:16px;bottom:16px;display:none;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px}
 #pad button{font-size:22px;padding:0;touch-action:none;border-radius:16px}
 @media (pointer:coarse){#pad{display:grid}#help{display:none}#prompt{bottom:160px}}
@@ -37,18 +37,18 @@ button:disabled{opacity:.45;cursor:default}
 #mapui{position:fixed;inset:0;pointer-events:none;display:none}
 #mapui.on{display:block}
 #maptitle{position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:10px 30px;text-align:center;pointer-events:auto}
-#maptitle h1{margin:0;font-size:30px;color:var(--deep)}#maptitle div{font-size:16px;font-style:italic}
+#maptitle h1{margin:0;font-size:30px;color:var(--deep)}#maptitle div{font-size:19px;font-style:italic}
 #labels{position:fixed;inset:0}
 .lab{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;padding:6px 12px 7px;border-radius:16px;background:rgba(255,248,239,.92);border:2px solid #fff;box-shadow:0 4px 0 rgba(91,74,139,.3),0 6px 14px rgba(60,30,70,.25);white-space:nowrap;text-align:center;transition:transform .15s}
 .lab:hover,.lab.sel{transform:translate(-50%,-100%) scale(1.12);z-index:3;background:#fff}
-.lab b{display:block;font-size:16px;color:var(--deep)}.lab i{font-size:15px;opacity:.8}
+.lab b{display:block;font-size:19px;color:var(--deep)}.lab i{font-size:18px;opacity:.8}
 .lab:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:rgba(255,248,239,.95)}
 .lab.air{background:rgba(232,240,255,.94)}
-.me{position:absolute;transform:translate(-50%,-100%);pointer-events:none;text-align:center;font-weight:900;color:#fff;text-shadow:0 2px 4px rgba(80,30,60,.6);font-size:16px}
+.me{position:absolute;transform:translate(-50%,-100%);pointer-events:none;text-align:center;font-weight:900;color:#fff;text-shadow:0 2px 4px rgba(80,30,60,.6);font-size:19px}
 .me .pin{width:26px;height:26px;border-radius:50%;background:var(--pink);border:4px solid #fff;margin:4px auto 0;box-shadow:0 0 0 6px rgba(159,138,214,.35);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 14px rgba(159,138,214,.1)}}
 #panel{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(520px,92vw);padding:16px 20px;pointer-events:auto;display:none}
-#panel h2{margin:0 0 2px;color:var(--deep);font-size:22px}#panel p{margin:4px 0 12px;font-size:16px}
+#panel h2{margin:0 0 2px;color:var(--deep);font-size:22px}#panel p{margin:4px 0 12px;font-size:19px}
 #panel .row{display:flex;gap:10px;flex-wrap:wrap}
 #closeMap{position:fixed;right:16px;top:16px;pointer-events:auto}
 #welcome{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,90vw);padding:22px 26px;text-align:center;pointer-events:auto}
@@ -61,7 +61,7 @@ button:disabled{opacity:.45;cursor:default}
 <div id="world"></div><div id="vig"></div><div id="warm"></div>
 <div id="loading">Lighting the lanterns…</div>
 <div id="hud" class="card"><div id="face"><svg viewBox="0 0 60 60" width="54" height="54"><circle cx="30" cy="36" r="17" fill="#e2ab7f"/><path d="M11 34 Q12 14 30 14 Q48 14 49 34 Q46 24 30 24 Q14 24 11 34Z" fill="#17100d"/><circle cx="30" cy="11" r="6" fill="#17100d"/><circle cx="24" cy="37" r="2.4" fill="#1e1416"/><circle cx="36" cy="37" r="2.4" fill="#1e1416"/><circle cx="20" cy="42" r="3" fill="#ff8f8f" opacity=".5"/><circle cx="40" cy="42" r="3" fill="#ff8f8f" opacity=".5"/><path d="M26 44 Q30 47 34 44" stroke="#1e1416" stroke-width="1.6" fill="none"/><rect x="18" y="52" width="24" height="8" fill="#f2b544"/></svg></div><div><div class="t1">Wildbloom Hollow</div><div class="t2" id="area">with Cooper</div></div></div>
-<div id="compass" class="card"><svg id="arrow" viewBox="0 0 30 30"><path d="M15 2 L25 26 L15 20 L5 26Z" fill="#9f8ad6" stroke="#5b4a8b" stroke-width="2"/></svg><span id="cdest"></span><button id="cclear" style="padding:4px 10px;font-size:16px">✕</button></div>
+<div id="compass" class="card"><svg id="arrow" viewBox="0 0 30 30"><path d="M15 2 L25 26 L15 20 L5 26Z" fill="#9f8ad6" stroke="#5b4a8b" stroke-width="2"/></svg><span id="cdest"></span><button id="cclear" style="padding:4px 10px;font-size:19px">✕</button></div>
 <div id="toast" class="card"></div>
 <div id="prompt" class="card"></div>
 <div id="help" class="card">Arrows / WASD walk · Shift run<br>Space jump · Space again to fly · hold Space to climb<br>M map · B satchel · T today<br>F focus · C calm · K Cooper · G atlas · H guide</div>

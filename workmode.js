@@ -46,16 +46,16 @@ const css=document.createElement('style');css.textContent=`
 .wsec h3{margin:0 0 6px;color:#4a3d78;font-family:"WB Script",cursive;font-size:22px}
 .wt{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.7);margin:4px 0;flex-wrap:wrap}
 .wt .tx{flex:1;min-width:160px}.wt.done .tx{text-decoration:line-through;opacity:.6}
-.wt button{padding:3px 9px;font-size:17px}
-.wchip{display:inline-block;font-size:16px;padding:1px 8px;border-radius:9px;background:#ece6fb;color:#5b4a8b;margin-left:4px}
+.wt button{padding:3px 9px;font-size:19px}
+.wchip{display:inline-block;font-size:19px;padding:1px 8px;border-radius:9px;background:#ece6fb;color:#5b4a8b;margin-left:4px}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .wstat{background:rgba(255,255,255,.7);border-radius:12px;padding:8px;text-align:center}.wstat b{display:block;font-size:26px;font-family:"WB Script",cursive;color:#4a3d78}
-#wP label{display:block;font-size:16px;color:#5b4a8b;margin-top:6px}
+#wP label{display:block;font-size:19px;color:#5b4a8b;margin-top:6px}
 #wP input,#wP select,#wP textarea{width:100%;box-sizing:border-box}#wP .row input,#wP .row select{width:auto;flex:1}
 #wP textarea{min-height:70px}
 #wGate{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(60,55,90,.35);z-index:4}
 #wGate.on{display:flex}#wGate .card{padding:22px;max-width:420px;text-align:center}
-#workBtn,#radioBtn{position:fixed;right:14px;z-index:5;font-size:17px;padding:6px 12px}
+#workBtn,#radioBtn{position:fixed;right:14px;z-index:5;font-size:19px;padding:6px 12px}
 #workBtn{top:160px}#radioBtn{top:202px}
 #radio{position:fixed;right:14px;top:290px;width:330px;padding:12px;z-index:55;display:none}#radio.on{display:block}
 #radio iframe{width:100%;height:152px;border:0;border-radius:12px;margin-top:8px}
@@ -302,10 +302,10 @@ setTimeout(()=>{if(LC.D.mode==='work'&&!new URLSearchParams(location.search).get
 const rb=document.createElement('button');rb.id='radioBtn';rb.textContent='📻 radio';rb.title='Play your own Spotify playlists';document.body.appendChild(rb);
 const rd=document.createElement('div');rd.id='radio';rd.className='card';document.body.appendChild(rd);
 const vcss=document.createElement('style');vcss.textContent=`.crate{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:8px}
-.vin{cursor:pointer;text-align:center;font-size:17px;color:#3b3354}.vin .disc{width:96px;height:96px;margin:0 auto 4px;border-radius:50%;background:repeating-radial-gradient(circle,#1d1a26 0 2px,#2c2838 2px 4px);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(40,30,70,.35);position:relative}
-.vin .vlab{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;line-height:1.05;color:#fff;text-align:center;padding:3px;box-sizing:border-box;font-family:"WB Hand",cursive;overflow:hidden}
+.vin{cursor:pointer;text-align:center;font-size:19px;color:#3b3354}.vin .disc{width:96px;height:96px;margin:0 auto 4px;border-radius:50%;background:repeating-radial-gradient(circle,#1d1a26 0 2px,#2c2838 2px 4px);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(40,30,70,.35);position:relative}
+.vin .vlab{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1.05;color:#fff;text-align:center;padding:3px;box-sizing:border-box;font-family:"WB Hand",cursive;overflow:hidden}
 .vin.on .disc{animation:spin 2.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.vin .del{font-size:15px;padding:1px 6px;margin-top:2px}
+.vin .del{font-size:18px;padding:1px 6px;margin-top:2px}
 #radio .crate{max-height:240px;overflow:auto}`;document.head.appendChild(vcss);
 const LABELS=['#9f8ad6','#e9b949','#e6a39a','#7fb3a6','#6f8fc9','#c7798f','#d9925a','#8aa65b'];
 function spId(u){const m=String(u||'').match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist|episode|show)\/([A-Za-z0-9]+)/);return m?m[1]+'/'+m[2]:null}

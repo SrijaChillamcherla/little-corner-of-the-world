@@ -19,17 +19,17 @@ const css=`
 #fsSide{position:absolute;right:16px;top:16px;width:250px;padding:12px 14px;pointer-events:auto;max-height:calc(100vh - 40px);overflow:auto}
 #fsSide h3{margin:4px 0 6px;font-size:21px}
 #fsSide .opts{display:flex;flex-wrap:wrap;gap:6px}
-#fsSide .opts button{font-size:16px;padding:6px 9px}
+#fsSide .opts button{font-size:19px;padding:6px 9px}
 #fsSide .opts button.on{background:var(--paper),radial-gradient(ellipse at 35% 30%,#ece4ff,#bfaeee 90%)!important}
 #fsSide.min .body{display:none}
-#fsPlant{font-size:17px;margin-top:8px;opacity:.85}
+#fsPlant{font-size:19px;margin-top:8px;opacity:.85}
 body.calm *{animation-iteration-count:1!important;transition-duration:.15s!important}
 
-#calmBtn{position:fixed;right:14px;top:76px;z-index:5;font-size:17px;padding:6px 12px}
+#calmBtn{position:fixed;right:14px;top:76px;z-index:5;font-size:19px;padding:6px 12px}
 body.calm #calmBtn{background:var(--paper),radial-gradient(ellipse at 35% 30%,#ece4ff,#bfaeee 90%)!important}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-const el=document.createElement('div');el.id='focusScr';el.innerHTML=`<div id="fsMid"><div id="fsTime">25:00</div><div id="fsTask"></div><div id="fsNap" style="font-size:17px;margin:-8px 0 12px;opacity:.85">🦊💤 Cooper is curled up, napping beside you</div><div id="fsBar">
+const el=document.createElement('div');el.id='focusScr';el.innerHTML=`<div id="fsMid"><div id="fsTime">25:00</div><div id="fsTask"></div><div id="fsNap" style="font-size:19px;margin:-8px 0 12px;opacity:.85">🦊💤 Cooper is curled up, napping beside you</div><div id="fsBar">
 <button class="main" id="fsGo">Start</button><button id="fsSwap">Switch to scene</button><button id="fsEnd">✕ Leave focus (Esc)</button></div></div>
 <button id="fsEnd2" style="position:absolute;left:16px;top:16px;pointer-events:auto">✕ Leave focus</button><div id="fsSide" class="card"><h3 id="fsSideT" style="cursor:pointer">Focus settings ▾</h3><div class="body">
 <div class="small">What are you working on?</div><select id="fsTaskSel" style="width:100%;margin:4px 0 10px"></select>
@@ -40,7 +40,7 @@ const el=document.createElement('div');el.id='focusScr';el.innerHTML=`<div id="f
 document.body.appendChild(el);
 const cb=document.createElement('button');cb.id='calmBtn';cb.title='Calm switch: softer colours, less motion, quieter';document.body.appendChild(cb);
 function calmLbl(){cb.textContent=D.calm?'🌙 leave Hush Glade':'🌙 calm';const gw=$('gladeW');if(gw){gw.style.display=D.calm?'flex':'none';gw.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.gw===(D.gladeW||'rain')))}document.body.classList.toggle('calm',D.calm);window.CALM=D.calm;if(window.CALM_APPLY)CALM_APPLY(D.calm);else setTimeout(calmLbl,500)}
-const gw=document.createElement('div');gw.id='gladeW';gw.style.cssText='position:fixed;right:14px;top:244px;z-index:5;display:none;gap:6px';gw.innerHTML='<button data-gw="rain" style="font-size:17px;padding:6px 10px">🌧️ rain</button><button data-gw="golden" style="font-size:17px;padding:6px 10px">🌅 golden hour</button>';document.body.appendChild(gw);gw.onclick=e=>{const b=e.target.closest('[data-gw]');if(!b)return;D.gladeW=b.dataset.gw;LC.save();if(window.GLADE_WEATHER)GLADE_WEATHER(D.gladeW);calmLbl()};
+const gw=document.createElement('div');gw.id='gladeW';gw.style.cssText='position:fixed;right:14px;top:244px;z-index:5;display:none;gap:6px';gw.innerHTML='<button data-gw="rain" style="font-size:19px;padding:6px 10px">🌧️ rain</button><button data-gw="golden" style="font-size:19px;padding:6px 10px">🌅 golden hour</button>';document.body.appendChild(gw);gw.onclick=e=>{const b=e.target.closest('[data-gw]');if(!b)return;D.gladeW=b.dataset.gw;LC.save();if(window.GLADE_WEATHER)GLADE_WEATHER(D.gladeW);calmLbl()};
 cb.onclick=()=>{D.calm=!D.calm;LC.save();calmLbl();LC.toast(D.calm?'Welcome to Hush Glade 🌙 A quiet place. Your satchel, timer and jars all work here.':'Back to the valley.')};calmLbl();
 
 // ---------- sounds: all generated live in the browser, no recordings ----------
@@ -69,7 +69,7 @@ function ambStart(){if(amb||!D.ambient||on||window.GLADE_ON)return;const a=ac();
  const night=()=>{const s=window.SKYINFO;return s&&s.alt!=null&&s.alt<-4};
  const iv=setInterval(()=>{if(night()){if(Math.random()<.5){for(let i=0;i<3;i++){const o=a.createOscillator(),gg=a.createGain(),t0=a.currentTime+i*.07;o.type='sine';o.frequency.value=4300+Math.random()*300;gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(.025,t0+.01);gg.gain.exponentialRampToValueAtTime(.0001,t0+.05);o.connect(gg).connect(ambG);o.start(t0);o.stop(t0+.06)}}}
   else if(Math.random()<.22){const base=2000+Math.random()*2200,n=2+Math.floor(Math.random()*5),pan=a.createStereoPanner?a.createStereoPanner():null;if(pan){pan.pan.value=Math.random()*1.6-.8;pan.connect(ambG)}for(let i=0;i<n;i++){const o=a.createOscillator(),gg=a.createGain(),t0=a.currentTime+i*.12;o.type='sine';o.frequency.setValueAtTime(base,t0);o.frequency.exponentialRampToValueAtTime(base*(1.2+Math.random()*.5),t0+.07);gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(.04,t0+.012);gg.gain.exponentialRampToValueAtTime(.0001,t0+.1);o.connect(gg).connect(pan||ambG);o.start(t0);o.stop(t0+.11)}}},650);parts.push(iv);amb=parts}
-const sb=document.createElement('button');sb.id='soundBtn';sb.style.cssText='position:fixed;right:14px;top:118px;z-index:5;font-size:17px;padding:6px 12px';document.body.appendChild(sb);
+const sb=document.createElement('button');sb.id='soundBtn';sb.style.cssText='position:fixed;right:14px;top:118px;z-index:5;font-size:19px;padding:6px 12px';document.body.appendChild(sb);
 function sbl(){sb.textContent=D.ambient?'🔊 sounds':'🔈 sounds off'}sbl();
 sb.onclick=()=>{D.ambient=!D.ambient;LC.save();sbl();if(window.GLADE_ON){gladeSound();return}D.ambient?ambStart():ambStop()};
 const kick=()=>{if(window.STARTED)ambStart()};addEventListener('pointerdown',kick);addEventListener('keydown',kick);

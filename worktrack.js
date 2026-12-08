@@ -18,22 +18,22 @@ const effSum=k=>live().reduce((a,p)=>a+(+p[k]||0),0);
 // ---------- extra styles ----------
 const css=document.createElement('style');css.textContent=`
 .tkwrap{overflow:auto;max-height:calc(100vh - 290px)}
-table.tk{border-collapse:separate;border-spacing:0 3px;width:100%;font-size:17px;min-width:1080px}
-table.tk th{position:sticky;top:0;background:#efe9fb;color:#4a3d78;text-align:left;padding:6px;font-weight:600;z-index:1;font-size:16px}
+table.tk{border-collapse:separate;border-spacing:0 3px;width:100%;font-size:19px;min-width:1080px}
+table.tk th{position:sticky;top:0;background:#efe9fb;color:#4a3d78;text-align:left;padding:6px;font-weight:600;z-index:1;font-size:19px}
 table.tk td{padding:2px 3px;vertical-align:middle}
 table.tk tr.tkp td{background:rgba(255,255,255,.85)}table.tk tr.tkp td:first-child{border-radius:10px 0 0 10px}table.tk tr.tkp td:last-child{border-radius:0 10px 10px 0}
-table.tk tr.tks td{background:rgba(255,255,255,.4);font-size:16px}
-table.tk input,table.tk select{width:100%;box-sizing:border-box;font-size:16px;padding:4px 6px;border:1px solid transparent;background:transparent;border-radius:7px;font-family:inherit}
+table.tk tr.tks td{background:rgba(255,255,255,.4);font-size:19px}
+table.tk input,table.tk select{width:100%;box-sizing:border-box;font-size:19px;padding:4px 6px;border:1px solid transparent;background:transparent;border-radius:7px;font-family:inherit}
 table.tk input:hover,table.tk select:hover{border-color:#d9cff7}table.tk input:focus{border-color:#9f8ad6;background:#fff}
 table.tk tr.tkp input[data-tk$="|n"]{font-weight:700;color:#4a3d78}
-table.tk tr.tks .sub{padding-left:18px}
-.effb{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:17px}.effb .bar{flex:1;height:12px;border-radius:7px;background:#ece6fb;overflow:hidden;position:relative}.effb .bar i{display:block;height:100%;background:#9f8ad6;border-radius:7px}.effb.over .bar i{background:#e07a6a}.effb .bar s{position:absolute;left:66.6%;top:0;bottom:0;border-left:2px dashed #4a3d78;opacity:.35}
+table.tk tr.tks .sub{padding-left:18px;white-space:nowrap}table.tk tr.tks .sub input{display:inline-block;width:calc(100% - 28px)!important}
+.effb{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:19px}.effb .bar{flex:1;height:12px;border-radius:7px;background:#ece6fb;overflow:hidden;position:relative}.effb .bar i{display:block;height:100%;background:#9f8ad6;border-radius:7px}.effb.over .bar i{background:#e07a6a}.effb .bar s{position:absolute;left:66.6%;top:0;bottom:0;border-left:2px dashed #4a3d78;opacity:.35}
 .kb{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:8px;overflow:auto}
 .kb .col{background:rgba(255,255,255,.5);border-radius:12px;padding:8px;min-height:200px}.kb .col h3{margin:0 0 6px;font-size:20px}
-.kc{background:#fff;border-radius:10px;padding:6px 8px;margin:5px 0;font-size:17px;box-shadow:0 1px 3px rgba(74,61,120,.12)}.kc .bt{display:flex;gap:4px;margin-top:4px}.kc .bt button{padding:1px 7px;font-size:16px}
+.kc{background:#fff;border-radius:10px;padding:6px 8px;margin:5px 0;font-size:19px;box-shadow:0 1px 3px rgba(74,61,120,.12)}.kc .bt{display:flex;gap:4px;margin-top:4px}.kc .bt button{padding:1px 7px;font-size:19px}
 .late{color:#c0504a;font-weight:700}
-.hbar{display:flex;align-items:center;gap:8px;font-size:17px;margin:3px 0}.hbar span:first-child{width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbar .bar{flex:1;height:14px;background:#ece6fb;border-radius:7px;overflow:hidden}.hbar .bar i{display:block;height:100%;background:#b9a6e8}
-.wkb{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:6px}.wkb div{flex:1;background:#9cc7c0;border-radius:6px 6px 0 0;position:relative;min-height:2px}.wkb div b{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:16px;color:#4a3d78}.wkl{display:flex;gap:6px}.wkl span{flex:1;text-align:center;font-size:15px;color:#6a5f86}
+.hbar{display:flex;align-items:center;gap:8px;font-size:19px;margin:3px 0}.hbar span:first-child{width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbar .bar{flex:1;height:14px;background:#ece6fb;border-radius:7px;overflow:hidden}.hbar .bar i{display:block;height:100%;background:#b9a6e8}
+.wkb{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:6px}.wkb div{flex:1;background:#9cc7c0;border-radius:6px 6px 0 0;position:relative;min-height:2px}.wkb div b{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:19px;color:#4a3d78}.wkl{display:flex;gap:6px}.wkl span{flex:1;text-align:center;font-size:18px;color:#6a5f86}
 .hd{display:inline-block;width:14px;height:14px;border-radius:50%;margin:0 2px;background:#e3e0ea;vertical-align:middle}.hd.on{background:#7fb3a6}
 #wMorning,#wGuide{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(60,55,90,.3)}
 #wMorning .card{width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 30px);overflow:auto;padding:18px 20px}
@@ -78,7 +78,7 @@ function parsePaste(txt){const lines=txt.replace(/\r/g,'').split('\n').filter(l=
   else{const st=stOf(g(r,'st'),1);cur.subs.push({t:n.replace(/^[\s\-•↳*]+/,''),st,dl:pDate(g(r,'dl')),notes:[g(r,'mile'),g(r,'notes')].filter(Boolean).join(' · '),wait:g(r,'dep'),eff:pct(g(r,'eff'))})}});
  return out}
 function pasteHTML(){return `<div class="wsec"><b>1.</b> In Excel, select your whole tracker (headers too) and copy it (Ctrl+C / ⌘C).<br><b>2.</b> Paste it in the box below (Ctrl+V / ⌘V) and press Read it.<div class="small">Rows with a number in the # column become projects. Rows under them without a number become sub-items (tasks). Matching projects are updated, not doubled.</div>
- <textarea id="pxT" style="min-height:150px;margin-top:8px;font-size:16px" placeholder="Paste your Excel rows here…"></textarea><div class="row" style="margin-top:6px"><button class="main" data-w="tkparse">Read it</button><button data-w="tkback">← Back to tracker</button></div></div>
+ <textarea id="pxT" style="min-height:150px;margin-top:8px;font-size:19px" placeholder="Paste your Excel rows here…"></textarea><div class="row" style="margin-top:6px"><button class="main" data-w="tkparse">Read it</button><button data-w="tkback">← Back to tracker</button></div></div>
  ${pend?`<div class="wsec"><h3>This is what I found</h3>${pend.length?pend.map(p=>`<div class="wt"><span class="tx">⛵ <b>${esc(p.n)}</b><span class="wchip">${PST[p.st]}</span>${p.eff!==''?`<span class="wchip">${p.eff}% this week</span>`:''}${p.rank?`<span class="wchip">priority ${p.rank}</span>`:''}${p.dlTxt?`<span class="wchip">📅 ${esc(p.dlTxt)}</span>`:''}${p.collab?`<span class="wchip">👥 ${esc(p.collab)}</span>`:''}${p.subs.length?`<br>${p.subs.map(s=>`<span class="small">↳ ${esc(s.t)} · ${ST[s.st]}</span>`).join('<br>')}`:''}</span></div>`).join('')+`<button class="main" data-w="tkimport" style="margin-top:8px">Bring ${pend.length} projects into the harbour ⛵</button>`:'<div class="small">I could not find any rows. Make sure you copied the cells from Excel.</div>'}</div>`:''}`}
 function doImport(){const w=W();let np=0,nt=0;pend.forEach(r=>{let p=w.projects.find(x=>x.n.trim().toLowerCase()===r.n.trim().toLowerCase());if(!p){p={id:uid(),n:r.n,typ:/public|paper|manuscript/i.test(r.n)?'Publication':/curat|data/i.test(r.n)?'Data curation':'Other',notes:''};w.projects.push(p);np++}
   ['st','dep','collab','mile','dl','dlTxt','eff','effN','rank'].forEach(k=>{if(r[k]!==''&&r[k]!==undefined)p[k]=r[k]});if(r.notes)p.notes=p.notes&&!p.notes.includes(r.notes)?p.notes+'\n'+r.notes:r.notes;if(p.st==='done'&&!p.doneAt)p.doneAt=today();depSync(p);
@@ -213,7 +213,7 @@ const act={
  tkimport(){doImport()},tkback(){I.openP('office','tracker')},tkcsv(){trackerCSV()},
  bdmv(x,y){const t=W().tasks.find(q=>q.id===x);if(!t)return;t.st=y;if(y==='waiting'&&!t.wait){LC.toast('Tip: ✎ to add who you are waiting on')}save();rerender()},
  lgedit(x){I.openP('fin|'+x);WORKX.ret=['log','log']},
- brag(){const t=$('bgT');t.style.cssText='min-height:260px;margin-top:6px;font-size:17px';t.value=bragText($('bgA').value,$('bgB').value);$('bgC').style.display=''},
+ brag(){const t=$('bgT');t.style.cssText='min-height:260px;margin-top:6px;font-size:19px';t.value=bragText($('bgA').value,$('bgB').value);$('bgC').style.display=''},
  bragcp(){const v=$('bgT').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>LC.toast('Copied 📋'),()=>{$('bgT').select();LC.toast('Select all and copy it')})},
  hbadd(){const t=$('hbT').value.trim();if(!t)return;const w=W();w.habits=w.habits||[];w.habits.push({id:uid(),t,log:{}});save();rerender()},
  hbtg(x){const h=W().habits.find(q=>q.id===x);if(h.log[today()])delete h.log[today()];else{h.log[today()]=1;LC.toast('A tide pool sparkles ✨')}save();rerender()},
