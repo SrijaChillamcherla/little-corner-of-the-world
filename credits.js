@@ -4,7 +4,7 @@ const C=[
  ['Art, characters and world','Everything you see (Wildbloom Hollow, the lantern keeper, Cooper, buildings, trees, flowers, rooms and trip scenes) is made from scratch in code for this site. Nothing is copied, traced or made to imitate any artist or studio.'],
  ['Sounds','Every sound (waves, rain, stream, fire, birds, crickets, wind, chimes) is generated live in your browser. No recordings are used.'],
  ['3D engine','three.js, © three.js authors, MIT License.','https://threejs.org'],
- ['Fonts','Dancing Script © The Dancing Script Project Authors, and Patrick Hand © Patrick Wagesreiter. Both are under the SIL Open Font License 1.1 (licence files are in the fonts folder). Delivered via the Fontsource packages.','https://openfontlicense.org'],
+ ['Fonts','Dancing Script © The Dancing Script Project Authors, Patrick Hand © Patrick Wagesreiter, and Nunito (Work mode) © The Nunito Project Authors. All are under the SIL Open Font License 1.1 (licence files are in the fonts folder). Delivered via the Fontsource packages.','https://openfontlicense.org'],
  ['World map','Land and country shapes from Natural Earth (public domain), via the world-atlas package (ISC License).','https://www.naturalearthdata.com'],
  ['Mountain list','Named peaks from Natural Earth (public domain).','https://www.naturalearthdata.com'],
  ['City list','Cities from GeoNames (CC BY 4.0), via the all-the-cities package (MIT License).','https://www.geonames.org'],

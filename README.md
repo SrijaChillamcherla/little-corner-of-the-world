@@ -30,7 +30,7 @@ This repository holds **code only**. It never contains anyone's data.
 Everything visual and every sound is made from scratch in code. Nothing is copied, traced or made to imitate any artist or studio.
 
 - 3D engine: [three.js](https://threejs.org) (MIT)
-- Fonts: Dancing Script and Patrick Hand (SIL Open Font License 1.1, licence files in `fonts/`)
+- Fonts: Dancing Script, Patrick Hand and Nunito (SIL Open Font License 1.1, licence files in `fonts/`)
 - World map and peaks: [Natural Earth](https://www.naturalearthdata.com) (public domain) via world-atlas (ISC)
 - US state shapes: US Census Bureau (public domain) via us-atlas (ISC)
 - Cities: [GeoNames](https://www.geonames.org) (CC BY 4.0) via all-the-cities (MIT)
