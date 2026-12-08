@@ -146,12 +146,12 @@ function habitsHTML(){const w=W();w.habits=w.habits||[];const D10=wdays(10);
 function poolDots(){const w=W();const n=(w.habits||[]).filter(h=>h.log[today()]).length;let s='';for(let i=0;i<Math.min(n*3,12);i++){const x=260+((i*37)%90),y=760+((i*13)%26);s+=`<circle cx="${x}" cy="${y}" r="3" fill="#fff" filter="url(#glow)" opacity=".9"/>`}return s}
 
 // ---------- CHART ROOM: star map of your work ----------
-let SM=null;
-function starHTML(){return `<div class="small" style="margin-bottom:6px">Your work as constellations: big stars are projects, small ones open tasks, 🌕 people, 📚 references and 🏮 ideas. Lines show what's connected. Click a star to open it.</div><canvas id="starC"></canvas>`}
+let SM=null,smFin=false;
+function starHTML(){return `<label style="display:flex;gap:6px;align-items:center;margin:0 0 6px"><input type="checkbox" id="smF" ${smFin?'checked':''} style="width:auto"> ✨ Show finished tasks as soft gold stars</label><div class="small" style="margin-bottom:6px">Your work as constellations: big stars are projects, small ones open tasks, 🌕 people, 📚 references and 🏮 ideas. Lines show what's connected. Click a star to open it.</div><canvas id="starC"></canvas>`}
 function buildStars(){const w=W();const N=[],E=[];const add=(o)=>{N.push(Object.assign({x:Math.random()*2-1,y:Math.random()*2-1,vx:0,vy:0},o));return N.length-1};
  const PC=['#b9a6e8','#e9b949','#9cc7c0','#e6a39a','#a9c0e8','#c7b38f'];const pidx={};
  live().forEach((p,i)=>{pidx[p.id]=add({k:'p',l:p.n,r:9+progOf(p)*5,c:PC[i%6],go:'proj|'+p.id})});
- w.tasks.filter(t=>t.st!=='done'&&pidx[t.p]!==undefined).forEach(t=>{const j=add({k:'t',l:t.t,r:3,c:'#fff7dc',go:'edit|'+t.id});E.push([pidx[t.p],j])});
+ w.tasks.filter(t=>t.st!=='done'&&pidx[t.p]!==undefined).forEach(t=>{const j=add({k:'t',l:t.t,r:3,c:'#fff7dc',go:'edit|'+t.id});E.push([pidx[t.p],j])});if(smFin)w.tasks.filter(t=>t.st==='done'&&pidx[t.p]!==undefined).forEach(t=>{const j=add({k:'d',l:t.t,r:3,c:'rgba(240,200,110,.8)',go:null});E.push([pidx[t.p],j,0,1])});
  const people={};const pp=(n,pi)=>{n=n.trim();if(!n)return;const k=n.toLowerCase();if(people[k]===undefined)people[k]=add({k:'h',l:n,r:5,c:'#ffd98a'});E.push([pi,people[k]])};
  live().forEach(p=>{(p.collab||'').split(/[,;&\/]| and /).forEach(n=>pp(n,pidx[p.id]));if(p.dep){const o=w.projects.find(q=>q.id!==p.id&&q.n.toLowerCase()===p.dep.trim().toLowerCase());if(o&&pidx[o.id]!==undefined)E.push([pidx[p.id],pidx[o.id],1])}});
  w.refs.filter(r=>r.p&&pidx[r.p]!==undefined).forEach(r=>{const j=add({k:'r',l:r.ti,r:3.5,c:'#a9d3c9'});E.push([pidx[r.p],j])});
@@ -165,12 +165,35 @@ function drawStars(){const c=$('starC');if(!c){SM=null;return}if(!SM||SM.c!==c){
  const t=(performance.now()-SM.t0)/1000;for(let i=0;i<90;i++){g.fillStyle=`rgba(255,255,255,${.15+.25*Math.abs(Math.sin(t*.6+i))})`;g.fillRect((i*137)%W2,(i*71)%H,1.4,1.4)}
  const xs=SM.N.map(n=>n.x),ys=SM.N.map(n=>n.y);const mnx=Math.min(...xs,-.1),mxx=Math.max(...xs,.1),mny=Math.min(...ys,-.1),mxy=Math.max(...ys,.1);const pad=110;
  SM.N.forEach(n=>{n.sx=pad+(n.x-mnx)/(mxx-mnx)*(W2-pad*2);n.sy=pad*.7+(n.y-mny)/(mxy-mny)*(H-pad*1.4)});
- SM.E.forEach(([i,j,dep])=>{const a=SM.N[i],b=SM.N[j];g.strokeStyle=dep?'rgba(230,163,154,.8)':'rgba(220,210,255,.28)';g.setLineDash(dep?[6,5]:[]);g.lineWidth=dep?2:1;g.beginPath();g.moveTo(a.sx,a.sy);g.lineTo(b.sx,b.sy);g.stroke()});g.setLineDash([]);
+ SM.E.forEach(([i,j,dep,fin])=>{const a=SM.N[i],b=SM.N[j];g.strokeStyle=dep?'rgba(230,163,154,.8)':fin?'rgba(233,196,106,.16)':'rgba(220,210,255,.28)';g.setLineDash(dep?[6,5]:[]);g.lineWidth=dep?2:1;g.beginPath();g.moveTo(a.sx,a.sy);g.lineTo(b.sx,b.sy);g.stroke()});g.setLineDash([]);
  SM.N.forEach((n,i)=>{const tw=1+.15*Math.sin(t*2+i);const gr=g.createRadialGradient(n.sx,n.sy,0,n.sx,n.sy,n.r*3*tw);gr.addColorStop(0,n.c);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(n.sx,n.sy,n.r*3*tw,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(n.sx,n.sy,n.r*.55,0,7);g.fill();
-  if(n.k==='p'||n.k==='h'||SM.N.length<40){g.font=(n.k==='p'?'600 15px':'12px')+' system-ui,sans-serif';g.fillStyle=n.k==='p'?'#fff7dc':'rgba(235,230,255,.8)';g.textAlign='center';g.fillText((n.k==='h'?'🌕 ':n.k==='r'?'📚 ':n.k==='i'?'🏮 ':'')+n.l.slice(0,28),n.sx,n.sy-n.r*1.6-4)}});
+  if(n.k!=='d'&&(n.k==='p'||n.k==='h'||SM.N.length<40)){g.font=(n.k==='p'?'600 15px':'12px')+' system-ui,sans-serif';g.fillStyle=n.k==='p'?'#fff7dc':'rgba(235,230,255,.8)';g.textAlign='center';g.fillText((n.k==='h'?'🌕 ':n.k==='r'?'📚 ':n.k==='i'?'🏮 ':'')+n.l.slice(0,28),n.sx,n.sy-n.r*1.6-4)}});
  if(!SM.N.length){g.fillStyle='#fff7dc';g.font='16px system-ui';g.textAlign='center';g.fillText('Add a project and its stars will appear ✨',W2/2,H/2)}
  requestAnimationFrame(()=>{if(I.place==='chart')drawStars();else SM=null})}
 
+
+// ---------- add time by hand ----------
+function timeHTML(id){const w=W();const t=w.tasks.find(x=>x.id===id);if(!t)return['⏱ Add time','<div class="small">That task is gone.</div>'];
+ return ['⏱ Add time by hand',`<div class="wsec"><b>${esc(t.t)}</b> <span class="wchip">${esc(proj(t.p).n)}</span><div class="small">Already logged: ${Math.round(t.min||0)} min</div>
+ <div class="row" style="margin-top:6px"><div style="flex:1"><label>Minutes</label><input type="number" id="tmM" value="30" min="1"></div><div style="flex:1"><label>Day</label><input type="date" id="tmD" value="${today()}"></div></div>
+ <label>What was it? (optional)</label><input id="tmN" placeholder="e.g. Meeting with Lee about the methods"><div class="small" style="margin-top:4px">🔒 Keep it general, no confidential details.</div>
+ <div class="row" style="margin-top:8px"><button class="main" data-w="tmsave|${t.id}">Add time ✨</button><button data-w="tmback">Cancel</button></div></div>
+ ${(w.timeLog||[]).filter(x=>x.task===id).slice(0,10).map(x=>`<div class="small">${x.d} · +${x.min} min${x.note?' · '+esc(x.note):''}</div>`).join('')}`]}
+// ---------- monthly / yearly summary ----------
+let smP='';
+function summaryHTML(){const w=W();const months=[...new Set([...w.tasks.filter(t=>t.doneAt).map(t=>t.doneAt.slice(0,7)),...(w.timeLog||[]).map(x=>x.d.slice(0,7)),today().slice(0,7)])].sort().reverse();const years=[...new Set(months.map(m=>m.slice(0,4)))];
+ if(!smP)smP=today().slice(0,7);const isY=smP.length===4;const inP=d=>d&&d.startsWith(smP);const lab=isY?smP:new Date(smP+'-15').toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ const dn=w.tasks.filter(t=>t.st==='done'&&inP(t.doneAt));const mins=dn.reduce((a,t)=>a+(t.min||0),0);const hand=(w.timeLog||[]).filter(x=>inP(x.d)).reduce((a,x)=>a+x.min,0);const dids=new Set(dn.map(t=>t.id));const tot=mins+(w.timeLog||[]).filter(x=>inP(x.d)&&!dids.has(x.task)).reduce((a,x)=>a+x.min,0);const wn=w.wins.filter(x=>inP(x.d));const wk=Object.keys(w.wkend).filter(inP).length;
+ const by=(f)=>{const o={};dn.forEach(t=>{const k=f(t);o[k]=o[k]||{n:0,m:0};o[k].n++;o[k].m+=t.min||0});return Object.entries(o).sort((a,b)=>b[1].m-a[1].m)};const mx=Math.max(1,...by(t=>proj(t.p).n).map(e=>e[1].m));
+ const bars=L=>L.map(([k,v])=>`<div class="hbar"><span title="${esc(k)}">${esc(k)}</span><div class="bar"><i style="width:${v.m/mx*100}%"></i></div><b style="width:120px">${v.n} · ${(v.m/60).toFixed(1)} h</b></div>`).join('')||'<div class="small">Nothing finished in this period yet.</div>';
+ const top=by(t=>proj(t.p).n)[0];const hard=dn.filter(t=>(t.diff||0)>=4).length;
+ return `<div class="row" style="margin-bottom:8px"><span class="small">Show</span><select id="smP" style="max-width:260px">${years.map(y=>`<option value="${y}" ${smP===y?'selected':''}>📅 All of ${y}</option>`).join('')}${months.map(m=>`<option value="${m}" ${smP===m?'selected':''}>${new Date(m+'-15').toLocaleDateString(undefined,{month:'long',year:'numeric'})}</option>`).join('')}</select></div>
+ <div class="wsec"><h3>${lab}</h3><div class="wgrid"><div class="wstat"><b>${dn.length}</b>tasks finished</div><div class="wstat"><b>${(tot/60).toFixed(1)}</b>hours logged</div><div class="wstat"><b>${wn.length}</b>wins</div><div class="wstat"><b>${hard}</b>tough tasks (4–5)</div></div>
+ <p style="margin:8px 0 0">${dn.length?`In ${lab} you finished <b>${dn.length}</b> task${dn.length===1?'':'s'} and logged <b>${(tot/60).toFixed(1)} hours</b>${top?`, with most time on <b>${esc(top[0])}</b>`:''}.${hand?` ${(hand/60).toFixed(1)} h of that was added by hand.`:''}${wk?` You opened the harbour on ${wk} weekend day${wk===1?'':'s'}.`:''}`:'A quiet stretch so far. That\'s okay.'}</p></div>
+ <div class="wsec"><h3>By project</h3>${bars(by(t=>proj(t.p).n))}</div><div class="wsec"><h3>By kind of work</h3>${bars(by(t=>t.typ||'Other'))}</div>
+ ${wn.length?`<div class="wsec"><h3>🌟 Wins</h3>${wn.map(x=>`<div class="small">${x.d} · ${esc(x.t)}</div>`).join('')}</div>`:''}`}
+// ---------- your own task types ----------
+function typesHTML(){const L=I.TY();return `<div class="wsec"><h3>Task types</h3><div class="small">Used when you log a task. Add your own, or remove ones you don't use.</div><div style="margin:6px 0">${L.map(t=>`<span class="wchip" style="font-size:15px;padding:3px 10px;margin:3px">${esc(t)} <a href="#" data-w="tydel|${encodeURIComponent(t)}" style="text-decoration:none;color:#b04a42">✕</a></span>`).join('')}</div><div class="row"><input id="tyN" placeholder="New type, e.g. Data QC"><button class="main" data-w="tyadd">Add type</button></div></div>`}
 // ---------- MORNING SCREEN ----------
 function morningHTML(){const w=W();const T=top3();const ts=T.ids.map(id=>w.tasks.find(t=>t.id===id)).filter(Boolean);const lastNote=Object.entries(w.shut).filter(([d,s])=>d<today()&&s.note).sort((a,b)=>b[0].localeCompare(a[0]))[0];
  const sugg=w.tasks.filter(t=>t.st!=='done'&&!T.ids.includes(t.id)).sort((a,b)=>a.pri-b.pri||(a.dl||'9').localeCompare(b.dl||'9')).slice(0,5);
@@ -222,7 +245,12 @@ const act={
  mpick(x){const T=top3();if(T.ids.length<3&&!T.ids.includes(x))T.ids.push(x);LC.save();I.paint();morning()},
  mun(x){const T=top3();T.ids=T.ids.filter(i=>i!==x);LC.save();I.paint();morning()},
  mgo(){W().morn=today();LC.save();const o=$('wMorning');if(o)o.remove();LC.toast('Have a good day at the harbour ⛵')},
- gd(x){guide(+x)}};
+ gd(x){guide(+x)},
+ tadd(x){const pl=I.place,tb=I.tab;WORKX.ret=pl?(pl.includes('|')?[pl,null]:[pl,tb]):null;I.openP('time|'+x)},
+ tmsave(x){const w=W();const t=w.tasks.find(q=>q.id===x);const m=Math.max(0,+$('tmM').value||0);if(!t||!m)return;t.min=(t.min||0)+m;w.timeLog=w.timeLog||[];w.timeLog.unshift({id:uid(),task:x,d:$('tmD').value||today(),min:m,note:$('tmN').value.trim()});LC.save();LC.toast('+'+m+' min added ⏱');act.tmback()},
+ tmback(){const r=WORKX.ret;WORKX.ret=null;if(r)I.openP(r[0],r[1]);else I.closeP();I.paint()},
+ tyadd(){const v=$('tyN').value.trim();if(!v)return;const L=I.TY();if(!L.includes(v))L.push(v);LC.save();rerender()},
+ tydel(x,y,b,e){if(e)e.preventDefault();const v=decodeURIComponent(x);const w=W();w.types=I.TY().filter(t=>t!==v);if(!w.types.length)w.types=['Other'];LC.save();rerender()}};
 const chg=[t=>{const w=W();const d=t.dataset;if(!d)return;
  if(d.tk){const [id,f]=d.tk.split('|');const p=w.projects.find(q=>q.id===id);if(!p)return;let v=t.value.trim();
   if(f==='dlx'){p.dl=pDate(v);p.dlTxt=p.dl?'':v}else if(f==='eff'||f==='effN'||f==='rank')p[f]=v===''?'':+v;else if(f==='n'){if(v)p.n=v}else p[f]=v;
@@ -235,13 +263,15 @@ const chg=[t=>{const w=W();const d=t.dataset;if(!d)return;
  if(d.tkn){T(d.tkn).notes=t.value;save();return}
  if(d.tkw){T(d.tkw).wait=t.value.trim();save();return}
  if(t.id==='bdP'){bdP=t.value;rerender()}
+ if(t.id==='smP'){smP=t.value;rerender()}
+ if(t.id==='smF'){smFin=t.checked;SM=null;rerender()}
  if(t.id==='lgP'){lgP=t.value;$('lgR').innerHTML=logList()}
  if(t.id==='lgM'){lgM=t.value;$('lgR').innerHTML=logList()}}];
 const inp=[t=>{if(t.id==='rfQ'){const q=t.value.toLowerCase();document.querySelectorAll('[data-rq]').forEach(r=>r.style.display=r.dataset.rq.includes(q)?'':'none')}if(t.id==='arcQ')$('arcR').innerHTML=archiveList(t.value);if(t.id==='lgQ'){lgQ=t.value;$('lgR').innerHTML=logList()}}];
 // Enter in "+ add a sub-item"
 I.el.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.dataset&&t.dataset.tknew){const v=t.value.trim();if(!v)return;W().tasks.push({id:uid(),t:v,p:t.dataset.tknew,pri:2,st:'todo',created:today()});save();rerender();setTimeout(()=>{const q=document.querySelector(`[data-tknew="${t.dataset.tknew}"]`);if(q)q.focus()},30)}});
-const tabs={'office|tracker':trackerHTML,'office|board':boardHTML,'office|deadlines':deadlinesHTML,'office|archive':archiveHTML,'log|log':logHTML,'log|charts':chartsHTML,'pools|habits':habitsHTML,'basket|habits':habitsHTML,'chart|stars':()=>{setTimeout(drawStars,30);return starHTML()}};
-const single={paste:()=>['📋 Paste from Excel',pasteHTML()]};
-window.WORKX={tabs,single,act,chg,inp,depSync,pickTomorrow,saveTomorrow,onOpen,guide,brag,poolDots,morning,ret:null,parsePaste};
+const tabs={'office|tracker':trackerHTML,'office|board':boardHTML,'office|deadlines':deadlinesHTML,'office|archive':archiveHTML,'log|log':logHTML,'log|charts':chartsHTML,'log|summary':summaryHTML,'pools|habits':habitsHTML,'basket|habits':habitsHTML,'chart|stars':()=>{setTimeout(drawStars,30);return starHTML()}};
+const single={paste:()=>['📋 Paste from Excel',pasteHTML()],time:timeHTML};
+window.WORKX={typesHTML,tabs,single,act,chg,inp,depSync,pickTomorrow,saveTomorrow,onOpen,guide,brag,poolDots,morning,ret:null,parsePaste};
 roll();
 })();
