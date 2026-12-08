@@ -143,7 +143,7 @@ const hstreak=h=>{let n=0;const L=wdays(200).reverse();for(let i=0;i<L.length;i+
 function habitsHTML(){const w=W();w.habits=w.habits||[];const D10=wdays(10);
  return `<div class="wsec"><div class="small">Small work rituals. Each one you tick today makes a tide pool sparkle. Weekends never break a streak.</div><div class="row" style="margin-top:6px"><input id="hbT" placeholder="e.g. Clear inbox to zero, Stretch at lunch, Write tomorrow's plan"><button class="main" data-w="hbadd">Add</button></div></div>
  ${w.habits.map(h=>`<div class="wt"><span class="tx">${h.log[today()]?'✨':'🫧'} <b>${esc(h.t)}</b> <span class="wchip">🔥 ${hstreak(h)} days</span><br>${D10.map(d=>`<span class="hd ${h.log[d]?'on':''}" title="${d}"></span>`).join('')}</span><button class="${h.log[today()]?'':'main'}" data-w="hbtg|${h.id}">${h.log[today()]?'↺':'Done today'}</button><button data-w="hbdel|${h.id}">✕</button></div>`).join('')||'<div class="small">No work habits yet.</div>'}`}
-function poolDots(){const w=W();const n=(w.habits||[]).filter(h=>h.log[today()]).length;let s='';for(let i=0;i<Math.min(n*3,12);i++){const x=[300,372,250][i%3]+((i*37)%40-20),y=[800,826,846][i%3]+((i*13)%10-5);s+=`<circle cx="${x}" cy="${y}" r="3" fill="#fff" filter="url(#glow)" opacity=".9"/>`}return s}
+function poolDots(){const w=W();const n=(w.habits||[]).filter(h=>h.log[today()]).length;let s='';for(let i=0;i<Math.min(n*3,12);i++){const x=260+((i*37)%90),y=760+((i*13)%26);s+=`<circle cx="${x}" cy="${y}" r="3" fill="#fff" filter="url(#glow)" opacity=".9"/>`}return s}
 
 // ---------- CHART ROOM: star map of your work ----------
 let SM=null;
@@ -160,7 +160,7 @@ function buildStars(){const w=W();const N=[],E=[];const add=(o)=>{N.push(Object.
   E.forEach(([i,j])=>{const a=N[i],b=N[j];const dx=b.x-a.x,dy=b.y-a.y;const k=.012;a.vx+=dx*k;a.vy+=dy*k;b.vx-=dx*k;b.vy-=dy*k});
   N.forEach(n=>{n.vx-=n.x*.004;n.vy-=n.y*.004;n.x+=n.vx;n.y+=n.vy;n.vx*=.82;n.vy*=.82})}
  return {N,E}}
-function drawStars(){const c=$('starC');if(!c){SM=null;return}if(!SM||SM.c!==c){SM=Object.assign(buildStars(),{c,t0:performance.now()});c.onclick=ev=>{const r=c.getBoundingClientRect();const mx=ev.clientX-r.left,my=ev.clientY-r.top;let best=null,bd=400;SM.N.forEach(n=>{const d=(n.sx-mx)**2+(n.sy-my)**2;if(d<bd){bd=d;best=n}});if(best&&best.go)I.openP(best.go);else if(best&&best.k==='i')I.openP('ideas');else if(best&&best.k==='h')I.openP('board','people');else if(best&&best.k==='r')I.openP('library','refs')}}
+function drawStars(){const c=$('starC');if(!c){SM=null;return}if(!SM||SM.c!==c){SM=Object.assign(buildStars(),{c,t0:performance.now()});c.onclick=ev=>{const r=c.getBoundingClientRect();const mx=ev.clientX-r.left,my=ev.clientY-r.top;let best=null,bd=400;SM.N.forEach(n=>{const d=(n.sx-mx)**2+(n.sy-my)**2;if(d<bd){bd=d;best=n}});if(best&&best.go)I.openP(best.go);else if(best&&best.k==='i')I.openP('ideas');else if(best&&best.k==='h')I.openP('office','people');else if(best&&best.k==='r')I.openP('library','refs')}}
  const dpr=Math.min(2,devicePixelRatio||1),W2=c.clientWidth,H=c.clientHeight;if(c.width!==W2*dpr){c.width=W2*dpr;c.height=H*dpr}const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W2,H);
  const t=(performance.now()-SM.t0)/1000;for(let i=0;i<90;i++){g.fillStyle=`rgba(255,255,255,${.15+.25*Math.abs(Math.sin(t*.6+i))})`;g.fillRect((i*137)%W2,(i*71)%H,1.4,1.4)}
  const xs=SM.N.map(n=>n.x),ys=SM.N.map(n=>n.y);const mnx=Math.min(...xs,-.1),mxx=Math.max(...xs,.1),mny=Math.min(...ys,-.1),mxy=Math.max(...ys,.1);const pad=110;
@@ -187,14 +187,15 @@ function morningHTML(){const w=W();const T=top3();const ts=T.ids.map(id=>w.tasks
 function morning(){const w=W();let o=$('wMorning');if(!o){o=document.createElement('div');o.id='wMorning';I.el.appendChild(o)}o.innerHTML=morningHTML()}
 
 // ---------- GUIDE ----------
-const GS=[[null,'Welcome to Lighthouse Cove ⚓','This is your calm work harbour. Everything here is about work, and it stays private in this browser. Here is a quick tour. You can open it again with ❔ Guide.'],
- [[41,48],"Harbourmaster's office",'Your desk. The 📋 Tracker is your Excel sheet: projects, status, depends on, collaborators, milestones, target dates, weekly effort and priority. You can paste your sheet straight in. Also here: tasks, a board, deadlines and the archive.'],
- [[60,70],'Boats are projects','Each project is a boat. It sails further out as you finish its tasks, flies a 🚩 for its next milestone, and sails off into the sunset when it is done.'],
- [[56,62],'The logbook','When you finish a task, you log the time, how hard it was and a line about it. It becomes a lasting record of your work, with charts, a search and a brag sheet for reviews.'],
- [[85,40],'The lighthouse','🕯️ Focus timer (25/5) and 🌙 shutdown. At shutdown you leave a note for tomorrow and pick tomorrow\'s top 3. The lamp lights when the harbour is closed.'],
- [[13,78],'Bottles, wins and tide pools','Message bottles hold stray thoughts, ideas and worries. The wins jar keeps good moments. Tide pools are small work habits; they sparkle when you do them.'],
- [[67,52],'Notice board, lantern room, shed and chart room','The notice board has the Waiting list and meeting prep. The lantern room grows ideas. The reference shed holds papers, things to learn and notes. The chart room shows all your work as a star map.'],
- [[50,95],'Every day','Quick add at the bottom drops a task into any project. ☀️ Morning shows your day, 🌙 Calm stills the scene, and 🌸 Back to Wildbloom takes you home. Weekends are closed unless you open them.']];
+const GS=[[null,'Welcome to Lighthouse Cove ⚓','This is your calm work harbour. Everything here is about work, and it stays private. Here is a quick tour. You can open it again with ❔ Guide.'],
+ [[41,48],"Harbourmaster's office",'Your desk. The 📋 Tracker is your Excel sheet: projects, status, depends on, collaborators, milestones, target dates, weekly effort and priority. You can paste your sheet straight in. Also here: tasks, a board, deadlines, ⏳ waiting on others, people and meeting prep, and the archive.'],
+ [[50,72],'Boats are projects','Each project is a boat with its name, progress and 🚩 next milestone. When a project is done, its boat sails off into the sunset.'],
+ [[3,6],"Today's top 3",'Only what you choose goes in your top 3. Tick ⭐ Today when you add a task, or click + on a suggestion.'],
+ [[66,4],'📖 Log','The Log button opens your logbook from the side. When you finish a task you log the time, how hard it was and a line about it. It keeps a lasting record with charts, search, a notes pad and a brag sheet.'],
+ [[86,40],'The lighthouse','🕯️ Focus timer (25/5) and 🌙 shutdown. At shutdown you leave a note for tomorrow and pick tomorrow\'s top 3.'],
+ [[22,88],'Beach basket','One basket for stray thoughts, ideas and worries, your wins, and small work habits.'],
+ [[67,52],'Lantern room, chart room and reference shed','The lantern room grows ideas. The chart room shows all your work as a star map. The reference shed holds papers and things to learn.'],
+ [[12,22],'Every day','Quick add in the Today card drops a task into any project (tick ⭐ Today to put it straight in your top 3). ☀️ Morning shows your day, 🌙 Calm stills the scene, and 🌸 Back to Wildbloom takes you home. Weekends are closed unless you open them.']];
 function guide(i){const w=W();let o=$('wGuide');if(i==null||i>=GS.length){if(o)o.remove();w.guided=1;LC.save();return}if(!o){o=document.createElement('div');o.id='wGuide';I.el.appendChild(o)}const [at,h,t]=GS[i];
  o.innerHTML=`${at?`<div class="ring" style="left:${at[0]}%;top:${at[1]}%"></div>`:''}<div class="card"><h2>${h}</h2><div>${t}</div><div class="row" style="margin-top:10px;justify-content:space-between"><span class="small">${i+1} / ${GS.length}</span><span class="row" style="gap:6px">${i?`<button data-w="gd|${i-1}">Back</button>`:''}<button data-w="gd|99">Skip</button><button class="main" data-w="gd|${i+1}">${i===GS.length-1?'Done ✨':'Next'}</button></span></div></div>`}
 
@@ -236,10 +237,10 @@ const chg=[t=>{const w=W();const d=t.dataset;if(!d)return;
  if(t.id==='bdP'){bdP=t.value;rerender()}
  if(t.id==='lgP'){lgP=t.value;$('lgR').innerHTML=logList()}
  if(t.id==='lgM'){lgM=t.value;$('lgR').innerHTML=logList()}}];
-const inp=[t=>{if(t.id==='arcQ')$('arcR').innerHTML=archiveList(t.value);if(t.id==='lgQ'){lgQ=t.value;$('lgR').innerHTML=logList()}}];
+const inp=[t=>{if(t.id==='rfQ'){const q=t.value.toLowerCase();document.querySelectorAll('[data-rq]').forEach(r=>r.style.display=r.dataset.rq.includes(q)?'':'none')}if(t.id==='arcQ')$('arcR').innerHTML=archiveList(t.value);if(t.id==='lgQ'){lgQ=t.value;$('lgR').innerHTML=logList()}}];
 // Enter in "+ add a sub-item"
 I.el.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.dataset&&t.dataset.tknew){const v=t.value.trim();if(!v)return;W().tasks.push({id:uid(),t:v,p:t.dataset.tknew,pri:2,st:'todo',created:today()});save();rerender();setTimeout(()=>{const q=document.querySelector(`[data-tknew="${t.dataset.tknew}"]`);if(q)q.focus()},30)}});
-const tabs={'office|tracker':trackerHTML,'office|board':boardHTML,'office|deadlines':deadlinesHTML,'office|archive':archiveHTML,'log|log':logHTML,'log|charts':chartsHTML,'pools|habits':habitsHTML,'chart|stars':()=>{setTimeout(drawStars,30);return starHTML()}};
+const tabs={'office|tracker':trackerHTML,'office|board':boardHTML,'office|deadlines':deadlinesHTML,'office|archive':archiveHTML,'log|log':logHTML,'log|charts':chartsHTML,'pools|habits':habitsHTML,'basket|habits':habitsHTML,'chart|stars':()=>{setTimeout(drawStars,30);return starHTML()}};
 const single={paste:()=>['📋 Paste from Excel',pasteHTML()]};
 window.WORKX={tabs,single,act,chg,inp,depSync,pickTomorrow,saveTomorrow,onOpen,guide,brag,poolDots,morning,ret:null,parsePaste};
 roll();
