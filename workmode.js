@@ -115,7 +115,7 @@ function sceneSVG(){const w=W(),nt=night(),done=doneToday().length,lit=Math.min(
  ${boats}
  </svg>`}
 
-el.innerHTML=`<div id="wScene"></div>
+el.innerHTML=`<div id="wScene"></div><button id="wView" style="position:absolute;right:14px;bottom:14px;z-index:6;font-size:16px;padding:6px 12px">🖼️ Flat view</button>
 <div id="wTop"><div id="wTitle" class="card"><h2>Lighthouse Cove</h2><div class="small" id="wSub"></div></div>
 <div id="wBtns"><button id="wFocus">🕯️ Focus</button><button id="wShut">🌙 Shutdown</button><button id="wLog">📖 Log</button><button id="wMorn">☀️ Morning</button><button id="wCalm">🌙 Calm</button><button id="wHelp">❔ Guide</button><button class="main" id="wBack">🌸 Back to Wildbloom</button></div></div>
 <div id="wToday" class="card"><h3 id="wTodayT" style="cursor:pointer">⭐ Today's top 3 ▾</h3><div id="wAdd"><input id="wAddT" placeholder="Quick add a work task…"><select id="wAddP"></select><select id="wAddR"><option value="1">🔴 Must today</option><option value="2" selected>🟠 Soon</option><option value="3">🟢 Whenever</option></select><label style="display:flex;align-items:center;gap:4px;white-space:nowrap;margin:0" title="Also put it in today's top 3"><input type="checkbox" id="wAddS" style="width:auto"> ⭐ Today</label><button class="main" id="wAddGo">Add</button></div><div class="body" id="wTodayB"></div></div>
@@ -124,7 +124,10 @@ el.innerHTML=`<div id="wScene"></div>
 <div id="wGate"><div class="card"><h2 style="font-family:'WB Script',cursive;color:#4a3d78">The harbour rests on weekends 🌙</h2><p>Work is closed on Saturdays and Sundays. If you really need to, you can open it, and the time will be logged.</p><div class="row" style="justify-content:center"><button class="main" id="wGateNo">🌸 Stay in Wildbloom</button><button id="wGateYes">Open anyway (log it)</button></div></div></div>`;
 
 let on=false,place=null,ptab=null,focusSel='';
-function paint(){if(!on)return;$('wScene').innerHTML=sceneSVG();const w=W();const dt=doneToday().length;
+$('wView').onclick=()=>{const w=W();w.flat=!w.flat;LC.save();drawScene();LC.toast(w.flat?'Flat picture view 🖼️':'3D harbour 🧊')};
+function sceneState(){const w=W(),nt=night(),h=new Date().getHours();return {night:nt,eve:h>=17&&!nt,lit:Math.min(14,doneToday().length),lamp:!!w.shut[today()]||nt,shut:!!w.shut[today()],nb:w.jars.thought.length+w.jars.idea.length+w.jars.worry.length,projects:w.projects.filter(p=>p.st!=='done').map(p=>({id:p.id,n:p.n,st:p.st,pr:progOf(p),mile:p.mile||''})),sailing:w.projects.filter(p=>p.st==='done'&&p.doneAt===today()).map(p=>({id:p.id}))}}
+function drawScene(){const w=W();const v=$('wView');if(!w.flat&&innerWidth>=700&&window.HARBOUR&&HARBOUR.show($('wScene'),sceneState())){if(v){v.style.display='';v.textContent='🖼️ Flat view'}return}if(window.HARBOUR)HARBOUR.stop();$('wScene').innerHTML=sceneSVG();if(v){v.style.display=window.HARBOUR&&HARBOUR.ok()&&innerWidth>=700?'':'none';v.textContent='🧊 3D view'}}
+function paint(){if(!on)return;drawScene();const w=W();const dt=doneToday().length;
  $('wSub').textContent=`${new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})} · ${dt} done today · ${w.tasks.filter(t=>t.st!=='done').length} open`;
  $('wAddP').innerHTML=w.projects.filter(p=>p.st!=='done').map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('');
  todayCard();if(place)panel(place,ptab)}
@@ -217,13 +220,16 @@ setInterval(()=>{if(!TM.run)return;const now=Date.now(),dt=(now-TM.last)/1000;TM
  if(TM.mode==='focus'&&focusSel){const t=W().tasks.find(x=>x.id===focusSel);if(t)t.min=(t.min||0)+dt/60}
  if(TM.left<=0){if(TM.mode==='focus'){TM.mode='rest';TM.left=W().timer.rest*60;LC.toast('Focus done 🕯️ Time for a short rest.');LC.save()}else{TM.mode='focus';TM.left=W().timer.work*60;TM.run=false;LC.toast('Rest over. Ready when you are.')}}
  const f=$('wfT');if(f)f.textContent=fmt(TM.left);const d=$('wDeepT');if(d)d.textContent=fmt(TM.left)},500);
+function deepRain(o){const c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0';o.prepend(c);[...o.children].forEach(x=>{if(x!==c){x.style.position='relative';x.style.zIndex=1}});
+ const g=c.getContext('2d');const D=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),v:.4+Math.random()*.6,l:8+Math.random()*14}));
+ (function fr(){if(!o.isConnected)return;requestAnimationFrame(fr);const w=c.width=c.clientWidth,h=c.height=c.clientHeight;const on=TM.run&&TM.mode==='focus';const calm=!!W().calm;g.clearRect(0,0,w,h);if(!on)return;g.strokeStyle='rgba(210,222,245,.32)';g.lineWidth=1.2;g.beginPath();D.forEach(d=>{d.y+=d.v*(calm?.004:.012);if(d.y>1.05){d.y=-.05;d.x=Math.random()}const x=d.x*w,y=d.y*h;g.moveTo(x,y);g.lineTo(x-1.5,y+d.l)});g.stroke()})()}
 function deep(){const o=document.createElement('div');o.id='wDeep';o.style.cssText='position:fixed;inset:0;z-index:70;background:radial-gradient(ellipse at 50% 30%,#4c5378,#262a44);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff';
  const t=W().tasks.find(x=>x.id===focusSel);o.innerHTML=`<svg width="160" height="220" viewBox="0 0 160 220"><circle cx="80" cy="40" r="40" fill="#fff3c4" opacity=".35"/><path d="M60 210 L66 60 L94 60 L100 210Z" fill="#fbf6ea"/><rect x="62" y="30" width="36" height="30" fill="#ffe7a0"/><path d="M58 30 L80 10 L102 30Z" fill="#c9bdf0"/></svg><div id="wDeepT" style="font-family:'WB Script',cursive;font-size:110px">${fmt(TM.left)}</div><div style="font-size:22px;margin:6px 0 18px">${t?'✏️ '+esc(t.t):'✨ Just focusing'}</div><div class="row"><button class="main" id="wDeepGo">${TM.run?'Pause':'Start'}</button><button id="wDeepX">✕ Leave focus (Esc)</button></div>`;
- document.body.appendChild(o);$('wDeepGo').onclick=()=>{toggleT();$('wDeepGo').textContent=TM.run?'Pause':'Start'};$('wDeepX').onclick=()=>o.remove()}
+ document.body.appendChild(o);deepRain(o);$('wDeepGo').onclick=()=>{toggleT();$('wDeepGo').textContent=TM.run?'Pause':'Start'};$('wDeepX').onclick=()=>o.remove()}
 function toggleT(){TM.run=!TM.run;TM.last=Date.now();if(TM.run&&!focusSel){const s=$('wfS');if(s)focusSel=s.value}}
 
 // ---------- actions ----------
-el.addEventListener('click',e=>{const g=e.target.closest('#wSvg .whot');if(g){const go=g.dataset.go;openP(go);return}
+el.addEventListener('click',e=>{const g=e.target.closest('#wSvg .whot, #h3lay .whot');if(g){const go=g.dataset.go;openP(go);return}
  const tb=e.target.closest('[data-wt]');if(tb){ptab=tb.dataset.wt;panel(place,ptab);return}
  const b=e.target.closest('[data-w]');if(!b)return;const [a,x,y]=b.dataset.w.split('|');const w=W();const v=id=>{const q=$(id);return q?q.value.trim():''};const T=id=>w.tasks.find(t=>t.id===id);
  if(window.WORKX&&WORKX.act[a]){WORKX.act[a](x,y,b,e);return}
@@ -290,7 +296,7 @@ function open(){if(on)return;on=true;LC.D.mode='work';LC.save();if(window.FOCUS&
  if(isWeekend()&&!W().wkend[today()])$('wGate').classList.add('on');else if(window.WORKX)WORKX.onOpen()}
 function close(){if(!on)return;on=false;LC.D.mode='personal';LC.save();el.classList.remove('on');closeP();if(window.UI)UI.paused=false;const d=$('wDeep');if(d)d.remove()}
 window.WORK={open,close,isOn:()=>on};
-window.WORKI={W,sv,paint,openP,closeP,panel,PLACES,proj,PRI,ST,PST,TYPES:TYPES0,TY,taskRow,top3,doneToday,progOf,isWeekend,el,fmt,scene:()=>{if(on)$('wScene').innerHTML=sceneSVG()},get place(){return place},get tab(){return ptab}};
+window.WORKI={W,sv,paint,openP,closeP,panel,PLACES,proj,PRI,ST,PST,TYPES:TYPES0,TY,taskRow,top3,doneToday,progOf,isWeekend,el,fmt,scene:()=>{if(on)drawScene()},focusOn:()=>TM.run&&TM.mode==='focus',get place(){return place},get tab(){return ptab}};
 // shutdown nudge between 5 and 6 pm on weekdays
 let nudged='';setInterval(()=>{const n=new Date(),h=n.getHours();if(on&&!isWeekend()&&h===17&&nudged!==today()&&!W().shut[today()]){nudged=today();LC.toast('It\'s after 5 🌙 Time to start winding down. Click the lighthouse when you\'re ready to shut down.');paint()}},60000);
 // ---------- toggle button ----------
