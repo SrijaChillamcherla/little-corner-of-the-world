@@ -2,7 +2,7 @@
 (function(){
 const $=id=>document.getElementById(id);const LC=window.LC,D=LC.D;
 D.focusPrefs=D.focusPrefs||{style:'scene',scene:'ocean',sound:'ocean',vol:.5};D.calm=!!D.calm;
-const SCENES=[['ocean','🌅','Sunset cliff','waves on the west cliff'],['pond','🪷','Lily Pond','ducks and still water'],['waterfall','💧','Dreamdrift falls','a floating waterfall'],['stars','✨','Lantern Tree night','lanterns and stars'],['garden','🌸','Bloom Garden','your own flowers']];
+const SCENES=[['ocean','🌅','Sunset cliff','waves on the west cliff'],['pond','🪷','Lily Pond','ducks and still water'],['waterfall','💧','Dreamdrift falls','a floating waterfall'],['stars','✨','Lantern Tree night','lanterns and stars'],['garden','🌸','Bloom Garden','your own flowers'],['beach','🐚','Seashell Beach','waves, crabs and seals']];
 const SOUNDS=[['none','🔇','Silence'],['ocean','🌊','Ocean waves'],['rain','🌧️','Soft rain'],['stream','💧','Babbling stream'],['fire','🔥','Crackling fire'],['forest','🐦','Forest birds'],['brown','🤎','Deep hum']];
 const css=`
 #focusScr{position:fixed;inset:0;z-index:60;display:none;pointer-events:none}
