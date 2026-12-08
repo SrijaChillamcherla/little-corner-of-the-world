@@ -1,0 +1,52 @@
+/* Wildbloom sketchbook theme: lavender + gold watercolour on cream paper.
+   Fonts: Dancing Script + Patrick Hand, SIL Open Font License (see fonts/). */
+@font-face{font-family:"WB Script";src:url(fonts/dancing-script-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"WB Script";src:url(fonts/dancing-script-latin-600-normal.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"WB Hand";src:url(fonts/patrick-hand-latin-400-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--ink:#3b3354;--pink:#9f8ad6;--deep:#5b4a8b;--lav:#9f8ad6;--lav2:#c9bdf0;--gold:#e9b949;--gold2:#ffe29a;--cream:#fbf6ea;
+ --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --wash:radial-gradient(ellipse 60% 40% at 8% 4%,rgba(159,138,214,.22),transparent 70%),radial-gradient(ellipse 50% 35% at 96% 100%,rgba(233,185,73,.2),transparent 70%),radial-gradient(ellipse 40% 30% at 100% 0%,rgba(201,189,240,.25),transparent 70%);
+ --edge:255px 18px 225px 18px/18px 225px 18px 255px}
+html,body,button,input,select,textarea{font-family:"WB Hand","Patrick Hand","Comic Neue","Segoe Print",cursive}
+body{letter-spacing:.2px}
+/* paper cards */
+.card,#sat,#today,#roomPanel,#roomTitle,.lab,#panel,#maptitle{background:var(--paper),var(--wash),var(--cream)!important;border:1.6px solid rgba(59,51,84,.55)!important;border-radius:var(--edge)!important;box-shadow:2px 3px 0 rgba(59,51,84,.18),0 10px 26px rgba(40,30,70,.28)!important}
+#sat,#today,#roomPanel{border-radius:14px 22px 16px 24px/22px 14px 24px 16px!important}
+/* headings in whimsical script */
+h1,h2,h3,h4,#hud .t1,.lab b,#maptitle h1,#sat header h2,#roomTitle h1,#roomPanel header h2,#today h1,.sec h3,.card2 h4,#pName{font-family:"WB Script","Dancing Script",cursive!important;font-weight:700!important;color:var(--deep)!important;letter-spacing:.3px}
+#maptitle h1{font-size:40px!important}#today h1{font-size:38px}#sat header h2{font-size:30px}
+.lab b{font-size:19px!important;line-height:1.05}.lab i{font-style:normal;font-size:15px!important;color:#5d5277}
+.sec h3{font-size:22px!important;border-bottom:none!important;background:linear-gradient(transparent 62%,rgba(233,185,73,.35) 62%,rgba(233,185,73,.35) 90%,transparent 90%);display:inline-block;padding:0 4px}
+.lab:after{border-top-color:rgba(59,51,84,.55)!important}
+/* buttons: watercolour washes, inky outline */
+button{border:1.4px solid rgba(59,51,84,.5)!important;border-radius:var(--edge)!important;background:var(--paper),radial-gradient(ellipse at 30% 20%,#fff,#f3ecdb)!important;color:var(--deep)!important;box-shadow:1.5px 2.5px 0 rgba(59,51,84,.25)!important;font-size:16px}
+button:active{box-shadow:0 0 0 rgba(0,0,0,0)!important}
+button.main{background:var(--paper),radial-gradient(ellipse at 30% 25%,#d9cff7,#9f8ad6 85%)!important;color:#fff!important;text-shadow:0 1px 1px rgba(40,30,70,.35)}
+button.gold{background:var(--paper),radial-gradient(ellipse at 30% 25%,#fff0c4,#e9b949 90%)!important;color:#5a3e10!important}
+#sat nav button.on,.hchip.on,.jar.on{background:var(--paper),radial-gradient(ellipse at 35% 30%,#ece4ff,#bfaeee 90%)!important;color:#3b2f66!important}
+#actions button{border-radius:50%!important}
+#face{border-color:var(--lav)!important}
+/* inputs like pencil lines on paper */
+#sat input,#sat select,#sat textarea,#today input,#rpBody input,#rpBody select,#rpBody textarea{background:rgba(255,255,255,.55)!important;border:1.4px dashed rgba(91,74,139,.45)!important;border-radius:10px 14px 9px 13px!important;font-size:16px!important;color:var(--ink)}
+.it{border-bottom:1px dashed rgba(91,74,139,.22)!important}
+.chk{border-color:var(--lav)!important}.chk.on{background:var(--gold)!important;border-color:#c99a2e!important}
+.tag{background:rgba(201,189,240,.45)!important;color:#43386b!important;border-radius:9px 5px 10px 6px!important}
+.tag.due{background:rgba(233,185,73,.4)!important;color:#5a3e10!important}
+#vig{background:radial-gradient(ellipse at 50% 45%,rgba(230,222,250,0) 55%,rgba(40,30,70,.38) 100%)!important}
+#warm{background:linear-gradient(180deg,rgba(196,178,240,.14),rgba(255,214,140,.13))!important}
+/* page flip when changing satchel tabs */
+#satBody.flip{animation:pageflip .45s ease-out;transform-origin:left center}
+@keyframes pageflip{0%{transform:perspective(900px) rotateY(-28deg);opacity:.2;filter:brightness(.92)}100%{transform:none;opacity:1}}
+/* sketchbook spine on the satchel */
+#sat:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:9px;background:repeating-linear-gradient(180deg,transparent 0 14px,rgba(91,74,139,.55) 14px 20px);border-radius:4px;pointer-events:none}
+/* painted map: paper wash over the world with a magnifying-glass peek */
+#mappaper{position:fixed;inset:0;pointer-events:none;display:none;background:var(--paper),radial-gradient(ellipse at 50% 50%,rgba(251,246,234,0) 40%,rgba(233,215,170,.55) 100%),linear-gradient(rgba(240,230,205,.33),rgba(220,205,240,.28));mix-blend-mode:multiply;
+ -webkit-mask-image:radial-gradient(circle 95px at var(--mx,-999px) var(--my,-999px),transparent 92px,#000 96px);mask-image:radial-gradient(circle 95px at var(--mx,-999px) var(--my,-999px),transparent 92px,#000 96px)}
+#mapui.on~#mappaper,#mappaper.on{display:block}
+#mapedge{position:fixed;inset:8px;pointer-events:none;display:none;border:2px solid rgba(59,51,84,.45);border-radius:var(--edge);box-shadow:inset 0 0 0 6px rgba(251,246,234,.5),inset 0 0 60px rgba(120,90,40,.35)}
+#mappaper.on+#mapedge{display:block}
+#lens{left:-400px;top:-400px;position:fixed;width:192px;height:192px;margin:-96px 0 0 -96px;border-radius:50%;pointer-events:none;display:none;border:5px solid #e9b949;box-shadow:0 0 0 2px rgba(59,51,84,.6),0 8px 20px rgba(40,30,70,.35),inset 0 0 18px rgba(255,255,255,.5)}
+#lens:after{content:"";position:absolute;right:-58px;bottom:-58px;width:70px;height:16px;border-radius:8px;background:linear-gradient(#8a5a3a,#5e3a22);transform:rotate(45deg);transform-origin:left center;border:1.5px solid rgba(59,51,84,.6)}
+#lens.on{display:block}
+#world canvas.painted{filter:saturate(.85) contrast(.95) brightness(1.04)!important}
+@media (pointer:coarse){#lens{display:none!important}#mappaper{-webkit-mask-image:none;mask-image:none}}

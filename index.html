@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>My Little Corner of the World</title>
+<style>
+:root{--ink:#4a3550;--pink:#9f8ad6;--deep:#5b4a8b;--cream:#fff8ef;--gold:#ffd27a;--teal:#5fb3c4}
+html,body{margin:0;height:100%;overflow:hidden;background:#2b2440;font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito","Trebuchet MS",system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+#world{position:fixed;inset:0}#world canvas{display:block}
+#bloom{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;filter:brightness(.78) contrast(2.6) saturate(1.4) blur(7px);mix-blend-mode:screen;opacity:.42}
+#warm{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(196,178,240,.16),rgba(255,206,150,.14));mix-blend-mode:soft-light}
+#world canvas{filter:saturate(1.12)}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(230,222,250,0) 50%,rgba(60,30,70,.35) 100%)}
+.card{background:rgba(255,248,239,.9);border-radius:22px;box-shadow:0 6px 0 rgba(91,74,139,.25),0 10px 28px rgba(60,30,70,.25);border:3px solid #fff}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:18px;background:var(--cream);color:var(--deep);font-weight:800;padding:10px 16px;font-size:15px;box-shadow:0 4px 0 rgba(91,74,139,.35),0 6px 16px rgba(60,30,70,.2);transition:transform .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(91,74,139,.35)}
+button.main{background:linear-gradient(#c3b3ee,#9f8ad6);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+button.gold{background:linear-gradient(#ffe6a6,#ffc86b);color:#7a4a20}
+button:disabled{opacity:.45;cursor:default}
+/* HUD */
+#hud{position:fixed;left:14px;top:14px;display:flex;gap:12px;align-items:center;padding:8px 16px 8px 8px}
+#face{width:54px;height:54px;border-radius:50%;background:linear-gradient(#ffe0c4,#ffd0a8);border:3px solid var(--pink);display:grid;place-items:center;overflow:hidden}
+#hud .t1{font-weight:900;font-size:17px;color:var(--deep)}#hud .t2{font-size:15px;opacity:.85}
+#hearts{position:fixed;right:14px;top:14px;padding:10px 14px;font-weight:800;font-size:14px}
+#compass{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 18px;display:none;align-items:center;gap:10px;font-weight:800}
+#arrow{width:30px;height:30px;transition:transform .1s}
+#prompt{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);max-width:min(560px,86vw);text-align:center;font-size:16px;font-weight:700;padding:12px 20px;opacity:0;transition:all .35s;pointer-events:none}
+#prompt.on{opacity:1;transform:translateX(-50%)}
+#toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);padding:10px 20px;font-weight:800;opacity:0;transition:opacity .4s;pointer-events:none}
+#toast.on{opacity:1}
+#actions{position:fixed;right:16px;bottom:16px;display:flex;gap:10px;align-items:flex-end}
+#actions button{width:66px;height:66px;border-radius:50%;padding:0;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#actions button b{font-size:22px;line-height:1}
+#help{position:fixed;left:14px;bottom:14px;padding:10px 14px;font-size:15px;font-weight:700;line-height:1.5}
+#pad{position:fixed;left:16px;bottom:16px;display:none;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px}
+#pad button{font-size:22px;padding:0;touch-action:none;border-radius:16px}
+@media (pointer:coarse){#pad{display:grid}#help{display:none}#prompt{bottom:160px}}
+/* map */
+#mapui{position:fixed;inset:0;pointer-events:none;display:none}
+#mapui.on{display:block}
+#maptitle{position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:10px 30px;text-align:center;pointer-events:auto}
+#maptitle h1{margin:0;font-size:30px;color:var(--deep)}#maptitle div{font-size:14px;font-style:italic}
+#labels{position:fixed;inset:0}
+.lab{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;padding:6px 12px 7px;border-radius:16px;background:rgba(255,248,239,.92);border:2px solid #fff;box-shadow:0 4px 0 rgba(91,74,139,.3),0 6px 14px rgba(60,30,70,.25);white-space:nowrap;text-align:center;transition:transform .15s}
+.lab:hover,.lab.sel{transform:translate(-50%,-100%) scale(1.12);z-index:3;background:#fff}
+.lab b{display:block;font-size:14px;color:var(--deep)}.lab i{font-size:13px;opacity:.8}
+.lab:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:rgba(255,248,239,.95)}
+.lab.air{background:rgba(232,240,255,.94)}
+.me{position:absolute;transform:translate(-50%,-100%);pointer-events:none;text-align:center;font-weight:900;color:#fff;text-shadow:0 2px 4px rgba(80,30,60,.6);font-size:14px}
+.me .pin{width:26px;height:26px;border-radius:50%;background:var(--pink);border:4px solid #fff;margin:4px auto 0;box-shadow:0 0 0 6px rgba(159,138,214,.35);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(159,138,214,.1)}}
+#panel{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(520px,92vw);padding:16px 20px;pointer-events:auto;display:none}
+#panel h2{margin:0 0 2px;color:var(--deep);font-size:22px}#panel p{margin:4px 0 12px;font-size:14px}
+#panel .row{display:flex;gap:10px;flex-wrap:wrap}
+#closeMap{position:fixed;right:16px;top:16px;pointer-events:auto}
+#welcome{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,90vw);padding:22px 26px;text-align:center;pointer-events:auto}
+#welcome h1{margin:0 0 6px;color:var(--deep)}
+#swirl{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#fff8e0 0%,#ffd27a 30%,#9f8ad6 70%,#6a5ab0 100%);transition:opacity .45s}
+#swirl.on{opacity:1}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;background:#2b2440;z-index:9}
+</style></head>
+<body>
+<div id="world"></div><div id="vig"></div><div id="warm"></div>
+<div id="loading">Lighting the lanterns…</div>
+<div id="hud" class="card"><div id="face"><svg viewBox="0 0 60 60" width="54" height="54"><circle cx="30" cy="36" r="17" fill="#e2ab7f"/><path d="M11 34 Q12 14 30 14 Q48 14 49 34 Q46 24 30 24 Q14 24 11 34Z" fill="#17100d"/><circle cx="30" cy="11" r="6" fill="#17100d"/><circle cx="24" cy="37" r="2.4" fill="#1e1416"/><circle cx="36" cy="37" r="2.4" fill="#1e1416"/><circle cx="20" cy="42" r="3" fill="#ff8f8f" opacity=".5"/><circle cx="40" cy="42" r="3" fill="#ff8f8f" opacity=".5"/><path d="M26 44 Q30 47 34 44" stroke="#1e1416" stroke-width="1.6" fill="none"/><rect x="18" y="52" width="24" height="8" fill="#f2b544"/></svg></div><div><div class="t1">Wildbloom Hollow</div><div class="t2" id="area">with Cooper</div></div></div>
+<div id="compass" class="card"><svg id="arrow" viewBox="0 0 30 30"><path d="M15 2 L25 26 L15 20 L5 26Z" fill="#9f8ad6" stroke="#5b4a8b" stroke-width="2"/></svg><span id="cdest"></span><button id="cclear" style="padding:4px 10px;font-size:14px">✕</button></div>
+<div id="toast" class="card"></div>
+<div id="prompt" class="card"></div>
+<div id="help" class="card">Arrows / WASD walk · Shift run<br>Space jump · Space again to fly · hold Space to climb<br>M map · B satchel · T today<br>F focus · C calm · K Cooper · G atlas · H guide</div>
+<div id="pad"><span></span><button data-k="up">▲</button><span></span><button data-k="left">◀</button><button data-k="down">▼</button><button data-k="right">▶</button></div>
+<div id="actions"><button id="bRun" data-k="run" style="display:none"><b>»</b>run</button><button id="bJump" class="gold"><b>⤒</b>jump/fly</button><button id="bMap" class="main"><b>✦</b>map</button></div>
+<div id="mappaper"></div><div id="mapedge"></div><div id="lens"></div>
+<div id="mapui"><div id="labels"></div>
+ <div id="maptitle" class="card"><h1>Wildbloom Hollow</h1><div>my little corner of the world · click a place</div></div>
+ <button id="closeMap" class="main">Back to exploring ✕</button>
+ <div id="panel" class="card"><h2 id="pName"></h2><p id="pSub"></p><div class="row"><button id="pTravel" class="gold">✦ Travel there</button><button id="pWalk" class="main">Walk with Cooper</button><button id="pFly" class="main" style="display:none">Fly there</button></div></div>
+ <div id="welcome" class="card"><h1>Welcome home</h1><p>This is Wildbloom Hollow, your little corner of the world. Walk, run, jump and fly. Click any place on the map to find your way there.</p><button class="main" id="start">Start at the Lantern Tree</button></div>
+</div>
+<div id="swirl"></div>
+<script>
+window.TOUCH={};const $=id=>document.getElementById(id);let selId=null;
+window.UI={paused:false,
+ openMap(){$('mapui').classList.add('on');$('mappaper').classList.add('on');$('lens').classList.add('on');GAMEMAP(true);['hud','actions','help','compass','prompt','satBtn','timerChip'].forEach(i=>$(i)&&($(i).style.visibility='hidden'))},
+ closeMap(){$('mapui').classList.remove('on');$('mappaper').classList.remove('on');$('lens').classList.remove('on');$('welcome').style.display='none';$('panel').style.display='none';GAMEMAP(false);['hud','actions','help','compass','prompt','satBtn','timerChip'].forEach(i=>$(i)&&($(i).style.visibility='visible'))},
+ toggleMap(){if(!window.STARTED)return;$('mapui').classList.contains('on')?this.closeMap():this.openMap()},
+ prompt(t){const p=$('prompt');if(t){if(p.textContent!==t)p.textContent=t;p.classList.add('on')}else p.classList.remove('on')},
+ area(a){$('area').textContent=a+' · with Cooper'},
+ compass(rel,d){$('arrow').style.transform=`rotate(${-rel*57.3}deg)`;$('cdest').textContent=(GAME_T?GAME_T.name:'')+' · '+Math.round(d)+' steps'},
+ setTarget(d){window.GAME_T=d;$('compass').style.display=d?'flex':'none'},
+ toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(this._tt);this._tt=setTimeout(()=>e.classList.remove('on'),3200)},
+ swirl(cb){const s=$('swirl');s.classList.add('on');setTimeout(()=>{cb();setTimeout(()=>s.classList.remove('on'),250)},550)},
+ resetLabels(){const L=$('labels');L.innerHTML='';delete L.dataset.built},
+ act(){if(window.NEAR_DOOR&&window.ROOM&&!ROOM.active)ROOM.enter(NEAR_DOOR)},ready(){$('loading').style.display='none';this.openMap();if(/[?&]at=/.test(location.search))$('start').onclick();else{$('welcome').style.display='none';SATCHEL.today()}},
+ drawMapLabels(D,pp,fp){const L=$('labels');if(!L.dataset.built){L.dataset.built=1;D.forEach(d=>{const e=document.createElement('div');e.className='lab'+(d.air?' air':'');e.id='lab_'+d.id;e.innerHTML=`<b>${d.name}</b><i>${d.sub}</i>`;e.onclick=()=>UI.pick(d.id);L.appendChild(e)});const me=document.createElement('div');me.className='me';me.id='lab_me';me.innerHTML='You are here<div class="pin"></div>';L.appendChild(me)}
+  D.forEach(d=>{const e=$('lab_'+d.id);const [x,y,ok]=projectPlace(d.x,(d.air?d.y+6:heightAt(d.x,d.z)+14),d.z);e.style.left=x+'px';e.style.top=y+'px';e.style.display=ok?'block':'none';e._x=x;e._y=y;e._ok=ok});
+  {const placed=[];{const r=$('maptitle').getBoundingClientRect();placed.push({x:(r.left+r.right)/2,y:r.bottom+2,w:r.width+10,h:r.height+4})}{const [mx,my]=projectPlace(pp.x,pp.y+8,pp.z);placed.push({x:mx,y:my+22,w:110,h:44})}D.map(d=>$('lab_'+d.id)).filter(e=>e._ok).sort((a,b)=>a._y-b._y).forEach(e=>{const w=e.offsetWidth||140,h=e.offsetHeight||40;let y=e._y;for(let k=0;k<20;k++){const hit=placed.find(p=>Math.abs(p.x-e._x)<(p.w+w)/2+4&&y>p.y-h-4&&y<p.y+p.h+4);if(!hit)break;y=hit.y+hit.h+5}e.style.top=y+'px';placed.push({x:e._x,y,w,h})})}
+  const [x,y]=projectPlace(pp.x,pp.y+8,pp.z);const me=$('lab_me');me.style.left=x+'px';me.style.top=y+'px'},
+ pick(id){if(!window.STARTED)return;const d=GAME.select(id);selId=id;document.querySelectorAll('.lab').forEach(e=>e.classList.toggle('sel',e.id==='lab_'+id));$('panel').style.display='block';$('pName').textContent=d.name;$('pSub').textContent=d.sub+(d.air?' · reach it by flying, or travel there':' · a glowing route is drawn on the map');$('pWalk').style.display=(d.air||d.noWalk)?'none':'';$('pFly').style.display=d.air?'':'none'}
+};
+$('start').onclick=()=>{window.STARTED=true;UI.closeMap();setTimeout(()=>$('help').style.display='none',25000);UI.toast('Space to jump, Space again in the air to fly!')};
+addEventListener('pointermove',e=>{const P=$('mappaper');P.style.setProperty('--mx',e.clientX+'px');P.style.setProperty('--my',e.clientY+'px');const L=$('lens');L.style.left=e.clientX+'px';L.style.top=e.clientY+'px'});
+$('closeMap').onclick=()=>UI.closeMap();$('bMap').onclick=()=>UI.toggleMap();
+$('pTravel').onclick=()=>GAME.travel(selId);$('pWalk').onclick=()=>GAME.walk(selId);$('pFly').onclick=()=>{UI.closeMap();UI.toast('Follow the glowing trail. Space to take off!')};
+$('cclear').onclick=()=>GAME.clear();
+const hold=(el,k)=>{const on=e=>{e.preventDefault();TOUCH[k]=true;if(k==='jump')GAMEJUMP()},off=e=>{e.preventDefault();TOUCH[k]=false};el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off)};
+document.querySelectorAll('#pad button').forEach(b=>hold(b,b.dataset.k));hold($('bJump'),'jump');hold($('bRun'),'run');
+if(matchMedia('(pointer:coarse)').matches)$('bRun').style.display='';
+</script>
+<script src="three.min.js"></script>
+<script src="satchel.js"></script>
+<script src="sync.js"></script>
+<script src="world.js"></script>
+<script src="rooms.js"></script>
+<script src="focus.js"></script>
+<script src="cooper.js"></script>
+<script src="extras.js"></script>
+<script src="atlas-data.js"></script>
+<script src="places-data.js"></script>
+<script src="atlas.js"></script>
+<script src="trips.js"></script>
+<script src="credits.js"></script>
+<script src="workmode.js"></script>
+<script src="worktrack.js"></script>
+<link rel="stylesheet" href="theme.css">
+</body></html>
