@@ -25,6 +25,10 @@ This repository holds **code only**. It never contains anyone's data.
 
 [`skills/little-corner-checkin`](skills/little-corner-checkin/SKILL.md) is a Claude skill for a gentle daily check-in that fits this site.
 
+## Change log
+
+See [CHANGELOG.md](CHANGELOG.md) for a dated list of what changed and why.
+
 ## Credits
 
 Everything visual and every sound is made from scratch in code. Nothing is copied, traced or made to imitate any artist or studio.
